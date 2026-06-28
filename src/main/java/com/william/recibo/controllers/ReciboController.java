@@ -1,6 +1,7 @@
 package com.william.recibo.controllers;
 
 import com.william.recibo.dto.requests.ReciboRequest;
+import com.william.recibo.dto.responses.ReciboResponse;
 import com.william.recibo.services.ReciboService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +18,8 @@ public class ReciboController {
     private ReciboService reciboService;
 
     @PostMapping
-    public ResponseEntity<Void> salvarRecibo(@RequestBody ReciboRequest reciboRequest){
-        reciboService.gerarRecibo(reciboRequest);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<ReciboResponse> salvarRecibo(@RequestBody ReciboRequest reciboRequest){
+        ReciboResponse recibo = reciboService.gerarRecibo(reciboRequest);
+        return ResponseEntity.ok(recibo);
     }
 }
