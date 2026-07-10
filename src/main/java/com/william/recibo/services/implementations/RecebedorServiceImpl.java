@@ -1,6 +1,6 @@
 package com.william.recibo.services.implementations;
 
-import com.william.recibo.domain.Recebedor;
+import com.william.recibo.domain.entities.Recebedor;
 import com.william.recibo.dto.requests.RecebedorRequest;
 import com.william.recibo.mappers.RecebedorMapper;
 import com.william.recibo.repositories.RecebedorRepository;

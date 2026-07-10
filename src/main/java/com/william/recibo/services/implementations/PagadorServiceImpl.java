@@ -1,6 +1,6 @@
 package com.william.recibo.services.implementations;
 
-import com.william.recibo.domain.Pagador;
+import com.william.recibo.domain.entities.Pagador;
 import com.william.recibo.dto.requests.PagadorRequest;
 import com.william.recibo.mappers.PagadorMapper;
 import com.william.recibo.repositories.PagadorRepository;

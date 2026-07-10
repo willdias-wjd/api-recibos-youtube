@@ -1,4 +1,4 @@
-package com.william.recibo.domain;
+package com.william.recibo.domain.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;

@@ -1,8 +1,8 @@
 package com.william.recibo.mappers;
 
-import com.william.recibo.domain.Pagador;
-import com.william.recibo.domain.Recebedor;
-import com.william.recibo.domain.Recibo;
+import com.william.recibo.domain.entities.Pagador;
+import com.william.recibo.domain.entities.Recebedor;
+import com.william.recibo.domain.entities.Recibo;
 import com.william.recibo.dto.requests.ReciboRequest;
 import com.william.recibo.dto.responses.ReciboResponse;
 import org.springframework.beans.factory.annotation.Autowired;

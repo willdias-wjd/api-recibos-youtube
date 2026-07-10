@@ -1,15 +1,12 @@
 package com.william.recibo.services.implementations;
 
-import com.william.recibo.domain.Pagador;
-import com.william.recibo.domain.Recebedor;
-import com.william.recibo.domain.Recibo;
+import com.william.recibo.domain.entities.Pagador;
+import com.william.recibo.domain.entities.Recebedor;
+import com.william.recibo.domain.entities.Recibo;
+import com.william.recibo.domain.exceptions.ReciboDuplicadoException;
 import com.william.recibo.dto.requests.ReciboRequest;
 import com.william.recibo.dto.responses.ReciboResponse;
-import com.william.recibo.mappers.PagadorMapper;
-import com.william.recibo.mappers.RecebedorMapper;
 import com.william.recibo.mappers.ReciboMapper;
-import com.william.recibo.repositories.PagadorRepository;
-import com.william.recibo.repositories.RecebedorRepository;
 import com.william.recibo.repositories.ReciboRepository;
 import com.william.recibo.services.PagadorService;
 import com.william.recibo.services.RecebedorService;
@@ -17,8 +14,6 @@ import com.william.recibo.services.ReciboService;
 import com.william.recibo.utils.ValorPorExtenso;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class ReciboServiceImpl implements ReciboService {
@@ -39,6 +34,11 @@ public class ReciboServiceImpl implements ReciboService {
         Pagador pagador = pagadorService.obterOuCriarPagador(request.pagador());
 
         Recebedor recebedor = recebedorService.obterOuCriarRecebedor(request.recebedor());
+
+        if(reciboRepository.existsByNumeroReciboAndPagadorId(request.numeroRecibo(), pagador.getId())){
+            throw new ReciboDuplicadoException("Recibo com número "+ request.numeroRecibo()
+                    +" já existe para o pagador "+ pagador.getNomeCompleto());
+        }
 
         String valorPorExtenso = ValorPorExtenso.paraExtenso(request.valor());
 

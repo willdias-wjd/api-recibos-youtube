@@ -1,6 +1,6 @@
 package com.william.recibo.mappers;
 
-import com.william.recibo.domain.Pagador;
+import com.william.recibo.domain.entities.Pagador;
 import com.william.recibo.dto.requests.PagadorRequest;
 import com.william.recibo.dto.responses.PagadorResponse;
 import org.springframework.stereotype.Component;

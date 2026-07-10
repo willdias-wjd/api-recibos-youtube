@@ -1,6 +1,6 @@
 package com.william.recibo.repositories;
 
-import com.william.recibo.domain.Pagador;
+import com.william.recibo.domain.entities.Pagador;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

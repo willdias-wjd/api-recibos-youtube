@@ -1,4 +1,4 @@
-package com.william.recibo.domain;
+package com.william.recibo.domain.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
@@ -7,7 +7,14 @@ import java.math.BigDecimal;
 
 @Data
 @Entity
-@Table(name = "TB_RECIBOS")
+@Table(name = "TB_RECIBOS",
+    uniqueConstraints = {
+        @UniqueConstraint(
+                name = "uk_recibo_numero_pagador",
+                columnNames = {"numero_recibo", "pagador_id"}
+        )
+    }
+)
 public class Recibo {
 
     @Id
