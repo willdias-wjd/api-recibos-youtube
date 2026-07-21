@@ -5,10 +5,9 @@ import com.william.recibo.dto.responses.ReciboResponse;
 import com.william.recibo.services.ReciboService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/recibos")
@@ -21,5 +20,23 @@ public class ReciboController {
     public ResponseEntity<ReciboResponse> salvarRecibo(@RequestBody ReciboRequest reciboRequest){
         ReciboResponse recibo = reciboService.gerarRecibo(reciboRequest);
         return ResponseEntity.ok(recibo);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ReciboResponse>> listarRecibos(){
+        List<ReciboResponse> recibos = reciboService.listarRecibos();
+        return ResponseEntity.ok(recibos);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ReciboResponse> buscarReciboPorId(@PathVariable long id){
+        ReciboResponse recibo = reciboService.buscarReciboPorId(id);
+        return ResponseEntity.ok(recibo);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> excluirRecibo(@PathVariable long id){
+        reciboService.excluirRecibo(id);
+        return ResponseEntity.noContent().build();
     }
 }
